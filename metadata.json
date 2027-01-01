@@ -1,0 +1,6 @@
+{
+  "name": "幽灵协议：第7观测站",
+  "description": "科幻规则怪谈多结局互动叙事游戏，支持单人双生视角、同屏双人博弈与实时在线双人联机。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif-display: "Noto Serif SC", Georgia, serif;
+  --font-sans-body: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono-data: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #080b0f;
+    color: #e6edf3;
+    font-family: var(--font-sans-body);
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+}
+
+/* Subtle cinematic film grain & CRT scanline texture */
+.film-vignette {
+  background:
+    radial-gradient(circle at center, transparent 48%, rgba(4, 6, 10, 0.72) 100%),
+    linear-gradient(to bottom, rgba(8, 11, 15, 0.25) 0%, transparent 20%, transparent 65%, rgba(8, 11, 15, 0.94) 100%);
+}
+
+.scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 3px,
+    rgba(0, 0, 0, 0.16) 4px
+  );
+}
+
+/* Slow compositor-only Ken Burns motion for 2D comic frames */
+@keyframes ken-burns-slow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.06) translate3d(-0.8%, -0.6%, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: ken-burns-slow 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes anomaly-glitch {
+  0% {
+    transform: translate3d(0, 0, 0);
+    filter: contrast(1) saturate(1);
+  }
+  20% {
+    transform: translate3d(-4px, 2px, 0);
+    filter: contrast(1.35) saturate(1.4) hue-rotate(-14deg);
+  }
+  40% {
+    transform: translate3d(4px, -2px, 0);
+    filter: contrast(1.25) brightness(1.08);
+  }
+  65% {
+    transform: translate3d(-2px, -2px, 0);
+    filter: contrast(1.15) hue-rotate(8deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+    filter: contrast(1) saturate(1);
+  }
+}
+
+.animate-anomaly-glitch {
+  animation: anomaly-glitch 0.42s steps(2, end) 1;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-anomaly-glitch,
+  .animate-fade-in-up {
+    animation: none !important;
+  }
+}
+
+/* Custom dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0f15;
+}
+::-webkit-scrollbar-thumb {
+  background: #273244;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a4a63;
+}
